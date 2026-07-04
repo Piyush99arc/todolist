@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC Prep Dashboard</title>
+  <link rel="stylesheet" href="todo.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">SSC</span>
+        <div>
+          <h1>SSC Prep Dashboard</h1>
+          <p>Manage tasks, notes, and study goals in one polished place.</p>
+        </div>
+      </div>
+      <nav class="page-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="tasks">Tasks</button>
+        <button class="nav-btn" data-view="notes">Notes</button>
+        <button class="nav-btn" data-view="plan">Study Plan</button>
+      </nav>
+    </header>
+
+    <section class="page active" id="dashboard-view">
+      <div class="gridcols">
+        <article class="summary-card card-primary">
+          <h2>Keep your SSC prep sharp</h2>
+          <p>Track what matters most: tasks completed, notes captured, and daily progress.</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">All tasks</p>
+          <p class="summary-large" id="dash-total">0</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Completed</p>
+          <p class="summary-large" id="dash-completed">0</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Saved notes</p>
+          <p class="summary-large" id="dash-notes">0</p>
+        </article>
+      </div>
+
+      <div class="dashboard-panels">
+        <div class="dashboard-panel">
+          <h3>Study mood</h3>
+          <p id="study-message">A strong start begins with one task. Add your first SSC task to get moving.</p>
+        </div>
+        <div class="dashboard-panel">
+          <h3>Daily inspiration</h3>
+          <blockquote id="quote-text">Success is built on a habit of focused preparation.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="tasks-view">
+      <div class="task-card">
+        <form id="todo-form" class="todo-form">
+          <div class="field-row">
+            <label for="todo-input">New task</label>
+            <input id="todo-input" type="text" placeholder="Write your task here..." autocomplete="off" />
+          </div>
+          <div class="form-grid">
+            <div class="field-row">
+              <label for="subject-select">Subject</label>
+              <select id="subject-select">
+                <option value="Maths">Maths</option>
+                <option value="Reasoning">Reasoning</option>
+                <option value="GK/GS">GK/GS</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="due-date">Due date</label>
+              <input id="due-date" type="date" />
+            </div>
+            <div class="field-row">
+              <label for="time-period">Time period</label>
+              <select id="time-period">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-row">
+            <button type="submit" class="btn-primary">Add task</button>
+            <button type="button" id="toggle-filter" class="btn-secondary">Show active</button>
+          </div>
+        </form>
+
+        <div class="stats">
+          <span id="total-count">0 tasks</span>
+          <span id="completed-count">0 completed</span>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <div class="actions-row">
+          <button id="clear-completed" class="btn-secondary">Clear completed</button>
+          <button id="clear-all" class="btn-secondary">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="notes-view">
+      <div class="task-card">
+        <form id="note-form" class="todo-form">
+          <label for="note-input">Quick study note</label>
+          <textarea id="note-input" rows="4" placeholder="Write formulas, reminders, or topic ideas..."></textarea>
+          <div class="input-row">
+            <button type="submit" class="btn-primary">Save note</button>
+          </div>
+        </form>
+
+        <div class="notes-header">
+          <h2>Your notes</h2>
+          <p id="note-count">0 notes saved</p>
+        </div>
+
+        <ul id="note-list" class="note-list"></ul>
+      </div>
+    </section>
+
+    <section class="page" id="plan-view">
+      <div class="task-card">
+        <h2>Study Plan & Focus</h2>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <h3>Subject streak</h3>
+            <p>Pick a subject to review deeply today and stay consistent.</p>
+            <div class="subject-buttons">
+              <button type="button" class="subject-btn">Maths</button>
+              <button type="button" class="subject-btn">Reasoning</button>
+              <button type="button" class="subject-btn">GK/GS</button>
+              <button type="button" class="subject-btn">English</button>
+            </div>
+          </article>
+          <article class="plan-card">
+            <h3>Review goal</h3>
+            <p>Complete 3 tasks and capture one note daily to build strong habits.</p>
+          </article>
+          <article class="plan-card">
+            <h3>Motivation</h3>
+            <p>Small daily wins add up to major SSC success. Keep the momentum going.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="todo.js"></script>
+</body>
+</html>
